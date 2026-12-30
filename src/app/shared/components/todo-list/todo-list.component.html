@@ -1,0 +1,46 @@
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <ul class="list-group" *ngIf="TodoArr.length > 0; else notodo">
+
+                        <li class="list-group-item d-flex justify-content-between align-items-center"
+                            *ngFor="let todo of TodoArr; let i = index">
+
+                            <strong>
+                                <input type="checkbox" [checked]="todo.Iscompleted">
+
+                                {{todo.TodoItem}}
+
+                                <span class="badge"
+                                    [ngClass]="{
+                                        'badge-success': todo.Iscompleted,
+                                        'badge-danger': !todo.Iscompleted
+                                    }">
+
+                                    {{todo.Iscompleted ? 'Completed' : 'Incomplete'}}
+
+                                </span>
+                            </strong>
+                            
+                            <div>
+                                <button mat-mini-fab color="primary"
+                                (click)="Onedit(todo)">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                                <button mat-mini-fab color="accent" class="ml-2"
+                                (click)="RemoveTodos(todo.id)">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+</div>
+                        </li>
+                    </ul>
+
+                    <ng-template #notodo>
+                        <p class="alert alert-dark mb-0">
+                            Todo not added yet!!!
+                        </p>
+                    </ng-template>
+
+                </div>
+            </div>
+      

@@ -3,14 +3,36 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { TodoDashboardComponent } from './shared/components/todo-dashboard/todo-dashboard.component';
+import { TodoFormComponent } from './shared/components/todo-form/todo-form.component';
+import { TodoListComponent } from './shared/components/todo-list/todo-list.component';
+import{MatButtonModule}from '@angular/material/button'
+import{MatIconModule}from '@angular/material/icon'
+import { ReactiveFormsModule } from '@angular/forms';
+import{MatSnackBarModule}from '@angular/material/snack-bar'
+import { GetconfirmComponent } from './shared/components/getconfirm/getconfirm.component';
+import{MatDialogModule} from'@angular/material/dialog'
+
+
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    TodoDashboardComponent,
+    TodoFormComponent,
+    TodoListComponent,
+    GetconfirmComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    BrowserAnimationsModule,
+    MatButtonModule,
+    MatIconModule,
+    ReactiveFormsModule,
+    MatSnackBarModule,
+    MatDialogModule
   ],
   providers: [],
   bootstrap: [AppComponent]

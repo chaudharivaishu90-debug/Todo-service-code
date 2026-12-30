@@ -1,0 +1,74 @@
+<div class="card shadow">
+
+    <div class="card-header alert alert-danger">
+        <h3 class="text-center">Todo Form</h3>
+    </div>
+
+    <div class="card-body">
+
+        <form [formGroup]="Loginform" (ngSubmit)="Addtodo()">
+
+            <!-- Todo Item -->
+            <div class="form-group">
+                <label for="TodoItem">Todo Item</label>
+
+                <input
+                    type="text"
+                    id="TodoItem"
+                    class="form-control"
+                    placeholder="Enter Todo Item"
+                    formControlName="TodoItem">
+                    <strong class="text-danger"
+                    *ngIf="control['TodoItem'].touched && control['TodoItem'].hasError('required')">
+                    TodoItem is required!!
+                    </strong>
+            </div>
+
+            <!-- Is Completed -->
+            <div class="form-group">
+                <label for="Iscompleted">Is Completed</label>
+
+                <select
+                    id="Iscompleted"
+                    class="form-control"
+                    formControlName="Iscompleted"
+                    
+                    
+                    >
+
+                   <option [ngValue]="null" disabled>Select</option>
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+                </select>
+                <strong class="text-danger"
+                    *ngIf="control['Iscompleted'].touched && control['Iscompleted'].hasError('required')">
+                    Iscompleted is required!!
+                    </strong>
+            
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center">
+                <button
+                    type="submit"
+                    class="btn btn-dark"
+                    [disabled]="Loginform.invalid"
+                    *ngIf="!IsinEdirmode">
+                    Add
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    [disabled]="Loginform.invalid"
+                    *ngIf="IsinEdirmode"
+                    (click)="Updatetodo()">
+                    update
+                </button>
+            
+            </div>
+
+        </form>
+
+    </div>
+</div>
